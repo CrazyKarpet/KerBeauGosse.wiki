@@ -8,7 +8,7 @@
 
 [Séquence Simplifiée](https://github.com/CrazyKarpet/KerBeauGosse/wiki/Th%C3%A9orie-S%C3%A9quence#s%C3%A9quence-simplifi%C3%A9)
 
-
+[Séquence Détaillée](https://github.com/CrazyKarpet/KerBeauGosse/wiki/Th%C3%A9orie-S%C3%A9quence#s%C3%A9quence-d%C3%A9taill%C3%A9e)
 
 ### But & Fonctionnalités
 

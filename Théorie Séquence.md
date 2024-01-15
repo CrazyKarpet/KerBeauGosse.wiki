@@ -2,9 +2,11 @@
 
 ## Table des matières
 
+[Buts et Fonctionalités](https://github.com/CrazyKarpet/KerBeauGosse/wiki/Th%C3%A9orie-S%C3%A9quence#but--fonctionnalit%C3%A9s)
 
+[Terminologie et Ports](https://github.com/CrazyKarpet/KerBeauGosse/wiki/Th%C3%A9orie-S%C3%A9quence#terminologie)
 
-
+[Séquence Simplifiée](https://github.com/CrazyKarpet/KerBeauGosse/wiki/Th%C3%A9orie-S%C3%A9quence#s%C3%A9quence-simplifi%C3%A9)
 
 
 
@@ -53,20 +55,23 @@ Type de messages : Authenticators | Tickets
 
 ```markdown
 # User to Authentifiaction Server : 
-On commence avec l'utilisateur qui envoie un message non chiffré à l'AS (Authentification Server), demendant l'accès a un service
+On commence avec l'utilisateur qui envoie un message non chiffré à l'AS (Authentification Server),
+demandant l'accès a un service
 
 # Authentification Server to User :
-Le AS valide que la demande vient d'un utilisateur connu (dans ça DataBase/Cache) et gènere un TGT, qui est renvoyé a l'utilisateur, en plus d'un message chiffré avec la user secret key
+Le AS valide que la demande vient d'un utilisateur connu (dans ça DataBase/Cache) et gènere un TGT, 
+qui est renvoyé a l'utilisateur, en plus d'un message chiffré avec la user secret key
 
 # User to Ticket Granting Server :
 L'utilisateur déchiffre le message avec leur secret key, et en génère des nouveau, qu'il envoie avec le TGT au TGS.
 
 # Ticket Granting Server to User : 
-Le TGS déchiffre le TGT, effectue quelques validations et genère un ST(Service Ticket), le ST ainsi qu'un autre message, qui est renvoyé a l'utilisateur
+Le TGS déchiffre le TGT, effectue quelques validations et genère un ST(Service Ticket), 
+le ST ainsi qu'un autre message, qui est renvoyé a l'utilisateur
 
 # User to Service : 
-Le user décrypte le message. L'utilisateur crée ensuite un message "Authenticator" et l'envoie en plus du ST au Service.
-Le service fait son déchiffrage et validation et crée un message "Authenticator" final.
+Le user décrypte le message. L'utilisateur crée ensuite un message "Authenticator" et l'envoie en plus du ST 
+au Service. Le service fait son déchiffrage et validation et crée un message "Authenticator" final.
 
 # Service to User : 
 Ce message "Authenticator" final est renvoyé a l'utilisateur.
@@ -75,7 +80,8 @@ Ce message "Authenticator" final est renvoyé a l'utilisateur.
 
 
 ```
-Tout ces messages permettent a l'utilisateur et au serveur de s'authentifier l'un l'autre et distribuer de manière sécurisée une clé de session du service symétrique
+Tout ces messages permettent a l'utilisateur et au serveur de s'authentifier l'un l'autre et distribuer 
+de manière sécurisée une clé de session du service symétrique
 ```
 
 ## Séquence détaillée
@@ -86,7 +92,8 @@ Tout ces messages permettent a l'utilisateur et au serveur de s'authentifier l'u
 
 ```markdown
 # User to Authentifiaction Server : 
-On commence avec l'utilisateur qui envoie un message non chiffré à l'AS (Authentification Server), demendant l'accès a un service
+On commence avec l'utilisateur qui envoie un message non chiffré à l'AS (Authentification Server), 
+demendant l'accès a un service
 
 Le message contient plusieurs variables :
 
@@ -94,8 +101,10 @@ Le message contient plusieurs variables :
 
 - Service Name / ID : Services disponibles pour ce login avec KRB, dans cet exemple, un CRM
 
-- User IP address : Peut être une, plusieurs ou vide, car Kerberos n'a pas besoin de cette information mais c'est fortement recommandé de l'utiliser
-Requested lifetime for TGT : Demande de la durée de vie du - 
+- User IP address : Peut être une, plusieurs ou vide, car Kerberos n'a pas besoin de cette information mais 
+c'est fortement recommandé de l'utiliser
+
+- Requested lifetime for TGT : Demande de la durée de vie du - 
 
 - TGT par le user, peut être ignoré par le Serveur KRB selon ça config
 ```
@@ -103,7 +112,9 @@ Requested lifetime for TGT : Demande de la durée de vie du -
 ![image-20240115102906064](assets/image-20240115102906064.png)
 
 ```markdown
-La première chose que le AS regarde est le User Name/ID, le AS fesant partie du KDC, a une liste de tout les utilisateurs et leur client secret keys, et donc il check que le user ID est dans la liste, il copie la client secret key pour la suite.
+La première chose que le AS regarde est le User Name/ID, le AS fesant partie du KDC, a une liste de tout les 
+utilisateurs et leur client secret keys, et donc il check que le user ID est dans la liste, il copie la 
+client secret key pour la suite.
 ```
 
 ![image-20240115114013531](assets/image-20240115114013531.png)
@@ -139,7 +150,10 @@ Le TGT est chiffré avec la TGS Secret Key.
 ![image-20240115114748296](assets/image-20240115114748296.png)
 
 ```
-Ces 2 messages chiffrées sont ensuite envoyés au user, l'user a besoin de déchiffrer le premier message en générant leur Client Secret Key, cela est effectué lors ce que ils rentrent leur mot de passe. Kerberos passe le mot de passe dans un Hash précis afin d'obtenir regénerer la secret key du user. Si le mot de passe rentré est faux, le message ne serait pas déchiffré.
+Ces 2 messages chiffrées sont ensuite envoyés au user, l'user a besoin de déchiffrer le premier message en 
+générant leur Client Secret Key, cela est effectué lors ce que ils rentrent leur mot de passe. Kerberos 
+passe le mot de passe dans un Hash précis afin d'obtenir regénerer la secret key du user. 
+Si le mot de passe rentré est faux, le message ne serait pas déchiffré.
 ```
 
 ![image-20240115115021313](assets/image-20240115115021313.png)
@@ -159,7 +173,8 @@ Un message en texte non chiffrée qui indique :
 Le 2ème message est le "User Authenticator" qui contient :
 - Le User Name/ID : Même que au dessus 
 - Timestamp : Temps de création de ce message
-Ce deuxième message est chiffré en utilisant la TGS Session Key que l'user a obtenu quand il a déchiffré le premier message dans l'étape du dessus.
+Ce deuxième message est chiffré en utilisant la TGS Session Key que l'user a obtenu quand il a déchiffré
+le premier message dans l'étape du dessus.
 ```
 
 ![image-20240115115556686](assets/image-20240115115556686.png)
@@ -169,7 +184,8 @@ Ce deuxième message est chiffré en utilisant la TGS Session Key que l'user a o
 ```markdown
 # User to Ticket Granting Server :
 
-Une fois que ces messages sont près, ils sont envoyés  au TGS, il commence par regarder le message non chiffré pour le Service Name/ID et vérifie que il est bien dans KDC/TGS.
+Une fois que ces messages sont près, ils sont envoyés  au TGS, il commence par regarder le message non chiffré 
+pour le Service Name/ID et vérifie que il est bien dans KDC/TGS.
 ```
 
 ![image-20240115115932815](assets/image-20240115115932815.png)
@@ -196,7 +212,8 @@ Qu'il utilse pour déchiffrer le User Authenticator.
 ```markdown
 Une fois ces 2 messages déchiffrés le TGS commence son processus de validation.
 Il commence par vérifier le User Name/ID, il regarde donc si il est identique dans le TGT et le Authenticator.
-Il vérifie ensuite le Timestamp des 2 messages, en règle généralle, Kerberos est configuré pour tollérer une différence de 2 min entre les Timestamps.
+Il vérifie ensuite le Timestamp des 2 messages, en règle généralle, Kerberos est configuré pour tollérer 
+une différence de 2 min entre les Timestamps.
 Il compare aussi l'IP du TGT par rapport au user qui a émis la demande, si ce champ est rempli.
 Il vérifie ensuite que le TGT est bien valable avec le Lifetime.
 ```
@@ -252,14 +269,16 @@ Avant de les envoyer les messages sont chifférs avec la TGS Session Key et le S
 ### User to Service
 
 ```
-Ces messages chiffrés sont ensuite envoyés a l'utilisateur. Qui peut déchiffrer le premier message car il possède la TGS Session Key qu'il a reçu de l'AS.
+Ces messages chiffrés sont ensuite envoyés a l'utilisateur. Qui peut déchiffrer le premier message car 
+il possède la TGS Session Key qu'il a reçu de l'AS.
 ```
 
 ![image-20240115160228245](assets/image-20240115160228245.png)
 
 ```markdown
 Le premier message est donc déchiffré par le user avec la TGS Session Key.
-Dans ce message il y a la Service Session Key, qu'il utilise pour chiffrer un nouveau message qui contient le User Name/ID ainsi qu'un nouveau Timestamp
+Dans ce message il y a la Service Session Key, qu'il utilise pour chiffrer un nouveau message qui contient
+le User Name/ID ainsi qu'un nouveau Timestamp
 ```
 
 ![image-20240115160312306](assets/image-20240115160312306.png)
@@ -274,7 +293,8 @@ Il envoie donc le ST ainsi que le nouveau Authenticator au Service.
 ```
 Le Service reçoit donc ces 2 messages, il déchiffre le Service Ticket avec sa Service Secret Key.
 
-Une fois que ça c'est fait, il utilise la Service Session Key présente dans ce premier message, pour déchiffrer l'Authenticator.
+Une fois que ça c'est fait, il utilise la Service Session Key présente dans ce premier message, 
+pour déchiffrer l'Authenticator.
 ```
 
 ![image-20240115161434836](assets/image-20240115161434836.png)
@@ -337,14 +357,15 @@ L'utilisateur vérifie aussi le timestamp afin de confirmer que ça a été cré
 ```
 
 ```
-Comme le TGS et le Service, l'utilisateur lui aussi garde un cache, comme l'user a mutuellement authentifié le service, il va garder en cache une copie chiffrée du Service Ticket pour une utilisation future.
+Comme le TGS et le Service, l'utilisateur lui aussi garde un cache, comme l'user a mutuellement authentifié
+le service, il va garder en cache une copie chiffrée du Service Ticket pour une utilisation future.
 ```
 
 ![image-20240115163221595](assets/image-20240115163221595.png)
 
 
 
-
+## Séquence finale détailée
 
 ![KRB5-2](assets/KRB5-2.png)
 

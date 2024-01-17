@@ -268,6 +268,8 @@ Avant de les envoyer les messages sont chifférs avec la TGS Session Key et le S
 
 ### User to Service
 
+> Vidéo 12 min ~ par ici
+
 ```
 Ces messages chiffrés sont ensuite envoyés a l'utilisateur. Qui peut déchiffrer le premier message car 
 il possède la TGS Session Key qu'il a reçu de l'AS.
